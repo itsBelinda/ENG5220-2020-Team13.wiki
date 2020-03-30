@@ -1,0 +1,1 @@
+This describes the other project management stuff (how to use Trello, how to set up this Wiki, etc.)
