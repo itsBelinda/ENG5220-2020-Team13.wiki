@@ -66,9 +66,39 @@ Set up APN for GPRS connection profile "0"
 AT+UPSD=0,1,"giffgaff.com"  
 Dynamic IP address assignment  
 AT+UPSD=0,7,"0.0.0.0"  
-Save configuration in NVM:  
-AT+UPSDA=0,1
-Activate GPRS connection:
-### Important/Helpful commands
-* Set the verbose error result codes: AT+CMEE=2
+Save configuration in NVM:   
+AT+UPSDA=0,1  
+Activate GPRS connection (recommended to do this in +CGATT:1):  
+AT+UPSDA=0,3  
+Check connection status:  
+AT+UPSND=0,8 --> +UPSND: 0,8,1  
+Check if a IP address was assigned:  
+AT+UPSND=0,0 --> +UPSND: 0,0,"valid IP"  
 
+
+### Sending a text message:
+without storing it:  
+AT+CMGS="nbr"\r  
+wait for DCE to send ">"  
+Send a string of a message.     
+There can be line feeds, or whatever one likes :).  
+<ctrl-z> ends the message and sends it immediately.  
+
+### Getting the CellLocate location:  
+Configuring the CellLocate server:  
+AT+UGSRV=?  
++UGSRV: "srv1","srv2","token",(1,2,3,5,7,10,14),(1-5),(1-3),(1,64,65),(0-2),(0-15)  
+Bsp:  
+AT+UGSRV="cell-live1.services.u-blox.com","cell-live2.services.u-blox.com","abcdefg890abcdefg890ab",14,4,1,65,0,15  
+
+For a detailed description about all the parameters, see the [AT Command Manual](https://www.u-blox.com/en/docs/UBX-13002752) 
+
+Settings (0: normal scan / 1: deep scan):  
+AT+ULOCCELL=<scan_mode>  
+ 
+Get location: single shot, CellLocate, standard response,60s timeout, 5m accuracy:  
+AT+ULOC=2,2,0,60,5
+
+### Other Important/Helpful Commands
+* Set the verbose error result codes: AT+CMEE=2
+* Read all text messages: AT+CMGL
