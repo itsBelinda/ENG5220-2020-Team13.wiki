@@ -1,2 +1,1 @@
-This page describes things such as how the project meets the project marking criteria, other project management details, and describes recommendations, future expansions, etc.
-Room for any and all miscellaneous stuff not fitting within the other pages
+This page describes things such as how the project meets the project marking criteria
