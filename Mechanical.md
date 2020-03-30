@@ -1,0 +1,1 @@
+This page describes the mechanical part of the hardware
