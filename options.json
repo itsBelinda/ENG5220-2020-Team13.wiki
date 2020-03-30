@@ -12,10 +12,10 @@
       "User-Guide.md",
       "Hardware.md",
       "Software.md",
-      "Project-evaluation.md"
+      "Project-Management.md"
     ]
   },
-  "separator": ":-",
+  "separator": "#",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
