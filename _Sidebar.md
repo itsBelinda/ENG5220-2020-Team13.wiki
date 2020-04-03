@@ -3,6 +3,7 @@
   * [User Guide](./User-Guide)
   * [Hardware](./Hardware)
     * [Electronics](./Hardware%3A-Electronics)
+    * [CellLocate](./CellLocate)
     * [Mechanical](./Hardware%3A-Mechanical)
   * [Software](./Software)
     * [User Stories](./Software%3A-User-Stories)
