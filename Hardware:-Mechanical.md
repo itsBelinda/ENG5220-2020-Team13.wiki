@@ -2,7 +2,7 @@
 
 Due to unforeseen circumstances, the hardware part of the project could not be properly finished. 
 
-The current setup looks like this: 
+The current setup looks like this (in this picture, a keyboard and monitor was connected to the PI, this is not necessary): 
 <p align="center">
   <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/pi_runnig.jpeg" alt="GSM/GPRS header on Raspberry PI using a SARA-G3 u-blox module running." width="70%">     
 </p>
@@ -13,6 +13,8 @@ To test the setup when moving, a casing was designed using Autodesk Inventor. Th
 
 The casing only has some slits for air, a hole for the USB power supply and one for the antenna. 
 In contrast to other Raspberry PI cases that have all the ports accessible, this case is a little bigger and has the ports closed off. 
+
+The board can then be supplied by a mobile power bank. This power bank should have the "quick charge" feature. Otherwise the standard USB current output of max. 0.5 A might not be enough when sending data.
 
 ## The Casing 
 This casing has never been printed, we do not know for sure if it fits.
