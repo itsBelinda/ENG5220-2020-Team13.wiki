@@ -14,7 +14,7 @@ To test the setup when moving, a casing was designed using Autodesk Inventor. Th
 The casing only has some slits for air, a hole for the USB power supply and one for the antenna. 
 In contrast to other Raspberry PI cases that have all the ports accessible, this case is a little bigger and has the ports closed off. 
 
-The board can then be supplied by a mobile power bank. This power bank should have the "quick charge" feature. Otherwise the standard USB current output of max. 0.5 A might not be enough when sending data.
+The board can then be supplied by a mobile power bank. This power bank should have the "quick charge" feature (can supply up to 2 A). Otherwise the standard USB current output of max. 0.5 A might not be enough when sending data.
 
 ## The Casing 
 This casing has never been printed, we do not know for sure if it fits.
