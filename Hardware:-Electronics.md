@@ -22,7 +22,7 @@ The mobile connectivity is provided by the SARA-G350-02X-01 module (hereafter: S
 
 The original idea of the project was to have a GSM and a GPRS module. However, each of these costs about 20£ when bought in low quantities and 40£ is the budget for this project, there would be nothing left for the rest of the necessary components. A module that provides both functionalities in one is often more expensive than those 40£ because it is highly integrated and optimised for space. Additionally, these tiny modules would be impossible to solder without a solder stop mask.  
 
-This is where the SARA module comes into play. It provides the so-called <a href="./uBlox-and-CellLocate" target="_blank">`uBlox and CellLocate`</a> feature. A way to determine the location of the module based on mobile network information. In certain cases, it can provide location information when there is no GPS signal available (for example indoors), or it can improve the estimated GPS location.   
+This is where the SARA module comes into play. It provides the so-called <a href="./uBlox-and-CellLocate" target="_blank">`CellLocate`</a> feature. A way to determine the location of the module based on mobile network information. In certain cases, it can provide location information when there is no GPS signal available (for example indoors), or it can improve the estimated GPS location.   
 When used on its own, CellLocate might not be as accurate as GPS.  
 The SARA module provides the possibility to connect a GPS module if this prototype proves to be not accurate enough. 
 
