@@ -19,6 +19,7 @@ This casing has never been printed, we do not know for sure if it fits.
 <p align="center">
 <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/case_full.png" alt="Assembled casing." width="70%">  
 </p>
+
 ## Top and Bottom
 <p align="center">
 <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/case_top.png" alt="Top plate of casing." width="45%"> <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/case_bottom.png" alt="Bottom part of casing." width="45%">     
