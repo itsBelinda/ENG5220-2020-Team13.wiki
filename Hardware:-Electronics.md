@@ -4,7 +4,7 @@ This page discusses the electronic components and considerations made for design
 * together with the complete [`Bill of Material (BOM)`](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/hardware/PCBProduction/BEESAFE.BOM).
 
 <p align="center">
-  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/pcb_hat.jpeg" alt="GSM/GPRS header for Raspberry PI using a SARA-G3 u-blox module" width="70%">     
+  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/pcb_hat.jpeg" alt="GSM/GPRS header for Raspberry PI using a SARA-G3 u-blox module" width="80%">     
 
 Note: This picture is the untested hardware V1.1 and still has an error in the voltage translator configuration.
 </p>
@@ -32,7 +32,21 @@ The communication to the Raspberry PI is done through a UART interface. The SARA
 The signal names of the SARA modules’ UART  interface conform to the ITU-T V.24 Recommendation: e.g. the TXD line represents the data transmitted by the DTE (Raspberry PI) and received by the DCE (SARA module). Therefore, the RX/TX line from the PI and the SARA module can be connected TX-TX and RX-RX. However, the two devices operate on different voltage levels, so a [voltage translator](#voltage-translator) is needed.
 
 ### SIM Card Connection
-The [SIM Card](#sim-card) is directly connected to the SARA module, the SARA module provides power supply for the SIM card.
+The [SIM Card](#sim-card) is directly connected to the SARA module, the SARA module provides the power supply for the SIM card.
+
+### Power On and Reset
+The SARA module has both a PWR_ON and a RESET_N pin. For normal operation, they both have to be at a high level. The PWR_ON pin must be connected to 3V8 with a 100 kΩ resistor. The RESET_N pin has an internal pull-up, it is not connected. A reset can also be forced through an AT command, the RESET_N pin is only needed if this fails. 
+
+The PWR_ON pin is connected to GND by a resistor that is not connected (NC). This was done to have the possibility to implement this function during development. Similarly, the RESET_N pin connects to a 0 Ω resistor, to give access to the pad during development, should it be needed.
+
+### 0 Ω Resistors 
+Most pins connected to the SARA module and some additional ones are separated from the rest of the circuit through 0 Ω resistors. This was done to be flexible during development. The main UART could be swapped with the auxiliary one, RX/TX could be changed if necessary, or additional features (GPIO or reset) could be connected to the PI.
+
+During development, we were able to change the direction of the voltage translator, because that was configured incorrectly. The result does not look very pretty, but it works. No new PCB had to be manufactured.
+
+<p align="center">
+  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/hw_fix.jpg" alt="Hardware fix: Changing the direction of the voltage translator." width="30%">     
+</p>
 
 ### Important Links
 #### General Information about the Module:
