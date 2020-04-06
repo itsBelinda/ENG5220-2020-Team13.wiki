@@ -34,7 +34,7 @@ This is to be used to jump-start software development.
 
 u-blox suggests best practices for the software handling the communication to their modules on page 11 of the [`AT Commands Examples App Note`](https://www.u-blox.com/sites/default/files/AT-CommandsExamples_AppNote_%28UBX-13001820%29.pdf).  
  
-Since February 2020, there is also a [`GitHub`](https://github.com/u-blox/cellular )page by u-blox, where they are currently developing a cellular API in C for embedded platforms.
+Since February 2020, there is also a [`GitHub`](https://github.com/u-blox/cellular) page by u-blox, where they are currently developing a cellular API in C for embedded platforms.
 
 Frequently used abbreviations in the u-blox documentation:
 * DCE (Data Communications Equipment) or MT (Mobile Terminal) is the u-blox cellular module
@@ -46,7 +46,7 @@ Frequently used abbreviations in the u-blox documentation:
 The image below shows the general command structure.
 
 <p align="center">
-  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/ATcmd_flow.png" alt="AT command structure" width="50%">     
+  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/ATcmd_flow.png" alt="AT command structure" width="75%">     
 </p>
 
 Specifically, a typical exchange looks like this:
