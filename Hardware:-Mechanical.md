@@ -17,7 +17,7 @@ In contrast to other Raspberry PI cases that have all the ports accessible, this
 The board can then be supplied by a mobile power bank. This power bank should have the "quick charge" feature (can supply up to 2 A). Otherwise the standard USB current output of max. 0.5 A might not be enough when sending data.
 
 ## The Casing 
-This casing has never been printed, we do not know for sure if it fits.
+This casing has never been printed.
 <p align="center">
 <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/case_full.png" alt="Assembled casing." width="70%">  
 </p>
