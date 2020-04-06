@@ -4,7 +4,7 @@ Due to unforeseen circumstances, the hardware part of the project could not be p
 
 The current setup looks like this (in this picture, a keyboard and monitor was connected to the PI, this is not necessary): 
 <p align="center">
-  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/pi_runnig.jpeg" alt="GSM/GPRS header on Raspberry PI using a SARA-G3 u-blox module running." width="70%">     
+  <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/pi_runnig.jpeg" alt="GSM/GPRS header on Raspberry PI using a SARA-G3 u-blox module running." width="80%">     
 </p>
 
 # Next Steps
