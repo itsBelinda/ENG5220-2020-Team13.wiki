@@ -1,6 +1,6 @@
 # Overview
 
-The following information summarises the [`CellLocate`](#celllocate) feature and the [`AT command guides from u-box`](#u-blox-command-guide), allowing to use the u-blox SARA-G350 module to detect its location and send text messages and data through the mobile network. 
+The following information summarises the [`CellLocate`](#celllocate) feature and the [`AT command guides from u-box`](#u-blox-command-guide), allowing to use the u-blox SARA-G350 module to detect its location and send text messages and data through the mobile network. At the bottom of this page, a few [`Additional Important/Helpful Commands`](#additional-importanthelpful-commands) can be found
 
 The information was obtained from the following sources:
 * [`CellLocate Product Summary`](https://www.u-blox.com/sites/default/files/products/documents/CellLocate_ProductSummary_%28UBX-15011829%29.pdf)
@@ -242,7 +242,7 @@ The image below shows the serial output of the test program that sets up the int
   <img src="https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/ULOC_test.png" alt="Debug output of ULOC testing." width="100%">     
 </p>
 
-## Other Important/Helpful Commands
+## Additional Important/Helpful Commands
 
 | Command         | Example response (echo & status omitted) | Description                         |
 | --------------- |------------------------------------------|-------------------------------------|
