@@ -1,0 +1,1 @@
+This page talks about the overall structure of the software - how certain packages connect together. Possibly add UML Class Diagrams, etc.
