@@ -126,7 +126,7 @@ This does mean that an internet connection is available, but the **internet conn
 ### PDP context activation:
 
 Check the status of the PDP connection profile (second digit: 8) associated to GPRS connection profile identifier "0" (first digit): <br>
-`AT+UPSND=0,8\r` --> `+UPSND: 0,8,0\r`<br>  
+`AT+UPSND=0,8\r` --> `+UPSND: 0,8,0\r`<br>
 The last digit indicates the connection status (0: not connected, 1: connected).
 
 #### Initial setup 
