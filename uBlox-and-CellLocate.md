@@ -143,7 +143,7 @@ It is possible, that some of these commands are automatically set by the network
 Every time after start-up, the internet connection has to be separately activated. While all other connections should happen automatically, this needs to be done explicitly. 
 1. Activate GPRS connection (recommended to do this in +CGATT:1)<br>
 `AT+UPSDA=0,3\r`  <br>
-This command could take a while to perform (>1s in tests). The status is returned afterwards (OK, ERROR).
+This command could take a while to perform (>1s in tests). The status OK is returned afterwards. In case of an error, there is not result returned (ERROR directly after the echo).  <br>
 1. Check the connection status  <br>
 `AT+UPSND=0,8\r` --> `+UPSND: 0,8,1\r` <br>
 This command should be regularly performed, if internet connection is necessary.
