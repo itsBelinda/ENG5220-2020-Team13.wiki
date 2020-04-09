@@ -127,6 +127,7 @@ This does mean that an internet connection is available, but the **internet conn
 
 Check the status of the PDP connection profile (second digit: 8) associated to GPRS connection profile identifier "0" (first digit): <br>
 `AT+UPSND=0,8\r` --> `+UPSND: 0,8,0\r`<br>  
+The last digit indicates the connection status (0: not connected, 1: connected).
 
 #### Initial setup 
 The initial setup needs to be done once for a new device or to register for a new SIM card.<br>
@@ -140,7 +141,7 @@ It is possible, that some of these commands are automatically set by the network
 
 #### Activate PDP
 Every time after start-up, the internet connection has to be separately activated. While all other connections should happen automatically, this needs to be done explicitly. 
-1. Activate GPRS connection (recommended to do this in +CGATT:1)<br>  
+1. Activate GPRS connection (recommended to do this in +CGATT:1)<br>
 `AT+UPSDA=0,3\r`  <br>
 This command could take a while to perform (>1s in tests). The status is returned afterwards (OK, ERROR).
 1. Check the connection status  <br>
