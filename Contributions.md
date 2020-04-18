@@ -69,4 +69,4 @@ The team agreed on common coding conventions that need to be followed for the ti
 All submitted contributions are reviewed by the core maintainer team of the project. The timescale for reviews is flexible, but be assured the team responds as quickly as possible.
 
 ### Feedback
-For less formal feedback, the team created a <a href="">Google form</a>, through which any "shout-outs" can be left for the team. This is because Github does not yet provide a native feature to leave comments, the closest available options are issues and pull requests, for none of which leaving feedback is supposed to be used
+For less formal feedback, the team created a <a href="https://forms.gle/tGHM2jB7GBWfdgk3A">Google form</a>, through which any "shout-outs" can be left for the team. This is because Github does not yet provide a native feature to leave comments, the closest available options are issues and pull requests, for none of which leaving feedback is supposed to be used
