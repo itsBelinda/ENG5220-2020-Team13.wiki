@@ -189,3 +189,95 @@ const char* UBlox::readStatusResponse(bool crlf)
 The former merely clears (sets all elements to null terminators '\0') the buffer and reads the raw response, leaving the contents to be interpreted by the invoking function. The latter, however, implicitly invokes the former function with the addition of attempting to resolve the response ([OK, ERROR, or ABORTED](https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/uBlox-and-CellLocate)), consequently retuning a pointer to the state or nullptr in the event the status could not be resolved.
 
 ### UArt.h / .cpp
+Finally, at the bottom of the stack, the UArt.h / .cpp files are responsible for managing the serial connection with the device. Thus, it implements the means by which commands are written to and read from the device.
+
+First and foremost, the serial interface is initialised i.e. the device path (/dev/ttyS0) is opened and shortly configured using termios. 
+* Due to varying timeout durations associated with each command, VMIN and VTIME equal 0, thereby creating a non-blocking serial connection.
+
+#### Reading
+Instead, commands are read utilising a polling based on the works posited on [Serial C and The Raspberry PI](https://www.i-programmer.info/programming/cc/10027-serial-c-and-the-raspberry-pi.html). 
+While the interface _does_ implement 'readExpected(...)' function for reading until blocks of known sizes, it is not utilised due to surrounding uncertainties of the environment (a premature ABORTED may be returned instead). 
+
+Thus, exploiting the format according to which responses are returned (\r\n at the end of each response), the 'readNext(...)', the function permits variable sized blocks to be read.
+
+```cpp
+ssize_t UArt::readNext(char * const resultBuffer, const size_t resultBufferLen,
+                       const int timeoutMs)
+{
+
+    // Check that the device is present.
+    if (device == -1) {
+        return -1;
+    }
+
+    // The number of bytes that have been peeked and read.
+    size_t bytesPeeked = 0;
+    ssize_t bytesRead = 0;
+
+    // The next and last read indexes.
+    size_t nextReadIndex = 0;
+    size_t lastReadIndex = 0;
+
+    // The last read character.
+    char lastReadChar;
+
+    // Timeout pause.
+    struct timespec timeoutPause = {0};
+    timeoutPause.tv_sec = timeoutMs / 1000;
+    timeoutPause.tv_nsec = (timeoutMs % 1000) * 1000000L;
+
+    // Keep reading the buffer until crlf.
+    for (;;) {
+
+        // If the buffer has been exceeded, return -1.
+        lastReadIndex = nextReadIndex;
+        if (lastReadIndex >= resultBufferLen) {
+            return -1;
+        }
+
+        // If there are no characters within the buffer, sleep.
+        ioctl(device, FIONREAD, &bytesPeeked);
+        if (bytesPeeked <= 0 && nanosleep(&timeoutPause, nullptr)) {
+            return -1;
+        }
+
+        // Read in a single character from the serial buffer.
+        bytesRead = read(device, &lastReadChar, 1);
+        if (bytesRead == -1) {
+            return -1;
+        } else if (bytesRead == 1) {
+
+            // Write the character to the buffer, check if '\n'.
+            resultBuffer[nextReadIndex++] = lastReadChar;
+            if (lastReadChar == '\n') {
+                break;
+            }
+
+            // Skip to the next character.
+            continue;
+        }
+
+        // If no new bytes have been read and we have timed out, return.
+        if (nextReadIndex == lastReadIndex) {
+            return -1;
+        }
+    }
+
+    // Return the number of characters that have been read.
+    return nextReadIndex;
+}
+```
+Functionally, the 'readNext(...)' utilises C's nanosleep for inter-byte timeouts to sleep the thread until it is awoken due to the device responding with bytes; this state is entered in the event all characters have been read from the underlying Linux / device buffer (any bytes within the buffer will be immediately processed).
+
+#### Writing
+**Assuming that the command conforms to the defined format i.e. ending in \r, the command can be written to the device by invoking the following function.**
+```cpp
+ssize_t UArt::writeNext(const char *command)
+{
+    if (device != -1 && tcflush(device, TCIFLUSH) == 0) {
+        return write(device, command, strlen(command) + 1);
+    }
+    return -1;
+}
+```
+Functionally, the function ensures that the device is present, flushes the data already written to the device and writes the command to the underlying device buffer.
