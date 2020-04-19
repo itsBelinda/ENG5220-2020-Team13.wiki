@@ -65,5 +65,127 @@ Comms* BeeSafeManager::initComms()
 ```
 
 ### UBlox.h / .cpp
+The UBlox.h / .cpp files are arguable the most important files within the communication stack, defining both the commands and the means by which they are interpreted (due to differing formats). First and foremost, however, the UBlox layer is responsible for [configuring the underlying u-Blox device](https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/uBlox-and-CellLocate) during the initialisation phase. During the said phase, the layer performs the following operations, terminating (returning) in the event of a failure at any stage:
+
+* First, invoking the UArt.h / .cpp initialisation functions to establish a serial connection with the device. Failing to do so will result in a premature termination (return) of the UBlox initialisation function indicating that the device could not be initialised.
+
+* Checking whether the SIM card has been registered. If not, automatic SIM card registration is started.
+
+* By definition, successful registration of the SIM card should yield a state in which GPRS is considered to be 'attached'. If, however, the command could not be performed (maybe the device is not present?), the function returns i.e. UBlox.h / .cpp failed to communicate with the u-Blox device.
+
+* [Establishing an internet connection (PSD)](https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/uBlox-and-CellLocate). 
+
+* Setting the message mode to TEXT so that text messages could be sent to any of the defined contacts.
+
+* Setting the location scan mode - used for obtaining the location (latitude and longitude) of the device.
+
+The following code snippet posits the initialisation function (without the messages printed to the terminal):
+```cpp
+bool UBlox::init()
+{
+
+    // Initialise the UART device and interface.
+    if (!uArt.init()) {
+        return false;
+    }
+
+    // Check if the SIM has been registered.
+    bool simRegistered = false;
+    if (!hasRegistered(simRegistered)) {
+        return false;
+    } else if (!simRegistered) {
+        if (!startAutoRegistration(simRegistered)) {
+            return false;
+        } else if (!simRegistered) {
+            return false;
+        }
+    }
+
+    // Check if GPRS is attached.
+    bool gprsAttached = false;
+    if (!hasGPRS(gprsAttached)) {
+        return false;
+    }
+
+    // Check if there is an internet connection.
+    bool psdConnected = false;
+    std::string psdUrc;
+    if (!hasPSD(psdConnected)) {
+        return false;
+    } else if (!psdConnected || !gprsAttached) {
+        if (!connectPSD(psdConnected, psdUrc) || !psdConnected) {
+            return false;
+        }
+    }
+
+    // Configure the sending of messages.
+    if (!setSendMessageMode(SEND_TEXT_MODE_TEXT)) {
+        return false;
+    }
+
+    // Configure the scan mode for obtaining the location.
+    if (!setLocationScanMode(LOC_SCAN_MODE_DEEP)) {
+        return false;
+    }
+
+    return true;
+}
+```
+#### Reading and Writing Commands
+Writing AT commands to the device is relatively straight forward - the underlying UArt.h / .cpp '.writeNext(...)' function is invoked followed by a 'readNext(...)' in order to obtain the echo.
+
+```cpp
+ssize_t UBlox::writeCommand(const char *command)
+{
+    // Write the command to the device.
+    ssize_t rc = uArt.writeNext(command);
+    if (rc == -1) {
+        return -1;
+    }
+
+    // Read the raw echo response and check lengths to determine if echoed.
+    rc = readRawResponse(RX_TIMEOUT_ECHO);
+    if (rc == -1) {
+        return -1;
+    }
+    return strlen(command) == rc;
+}
+```
+
+Given that there is a single device, responses are read into a common buffer in order to preserve memory. This is achieved by one of the two following functions:
+
+```cpp
+ssize_t UBlox::readRawResponse(int timeoutMs)
+{
+    // Clear the buffer and read the response from the device.
+    clearResponseBuff();
+    return uArt.readNext(buffer, AT_CMD_BUFF_LEN, timeoutMs);
+}
+```
+
+or
+
+```cpp
+const char* UBlox::readStatusResponse(bool crlf)
+{
+    // Occasionally there are preceding \r\n; read and discard.
+    ssize_t rc = -1;
+    if (crlf) {
+        rc = readRawResponse(RX_TIMEOUT);
+        if (rc != 2) {
+            return nullptr;
+        }
+    }
+
+    // Generically read the device response and attempt to resolve the status.
+    rc = readRawResponse(RX_TIMEOUT_STATUS);
+    if (rc == -1) {
+        return nullptr;
+    }
+    return checkResponseBuffStatus();
+}
+```
+
+The former merely clears (sets all elements to null terminators '\0') the buffer and reads the raw response, leaving the contents to be interpreted by the invoking function. The latter, however, implicitly invokes the former function with the addition of attempting to resolve the response ([OK, ERROR, or ABORTED](https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/uBlox-and-CellLocate)), consequently retuning a pointer to the state or nullptr in the event the status could not be resolved.
 
 ### UArt.h / .cpp
