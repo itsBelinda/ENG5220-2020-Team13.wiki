@@ -23,5 +23,11 @@ Account::Account(std::string &name, std::vector<Contact*>& contacts,
 Upon start-up, the device instantiates the required components (comms/ and monitor/), however, the Account need not be present for the device to successfully initialise. Instead, the device does not start the monitor thread, but attempts to download the required JSON account definition (_to be implemented_). Alternatively, if a local copy of the account is present - presuming all prior components initialise successfully - the device can start the monitor thread.
 
 ### Builder
+Due to various uncertainties surrounding the environment in which the code operates, namely the state of the serialised Account.json file, the AccountBuilder.h / .cpp utilises a [builder design pattern](https://sourcemaking.com/design_patterns/builder) - an all or nothing approach. If, for whatever reason, the file is invalid / corrupt, it will not be serialised into an Account instance. In which case, the device _would_ follow the most appropriate procedure in attempting to re-download the account definition from the web API. 
+
+The Account, Contact, Fence, PolyFence and RoundFence instances are all serialised according to a hierarchical structure within the Account.json file; utilised due to it providing a minimalistic file size while whilst being supported by the HTTP(s) protocols. However, each instance is responsible for serialising a JSON element, which in turn is appended to an object / array element, in turn composing the Account.json file. Serialisation is achieved by employing [Microsoft's open-source cpprestsdk library.](https://github.com/microsoft/cpprestsdk) due to providing capabilities for asynchronous invocation for web API's, JSON serialisation, task management, and more.
+
+
+
 
 
