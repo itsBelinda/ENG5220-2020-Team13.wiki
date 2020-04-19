@@ -64,4 +64,82 @@ bool Fence::isInTime(const std::time_t &time) {
 This is achieved by comparing the current time of the device (using ```*std::localtime(&time);```)  against the serialised times represented by the ```const std::map<int, std::vector<std::pair<std::tm, std::tm>>> &week```, where a day (the map key) maps onto a vector containing the starting and ending times (```std::pair<std::tm, std::tm>```). Moreover, in the event the said Fence map is empty, the function returns true (indicating that the device is indeed present in the fence at that particular time).
 
 ## RoundFence.h / .cpp
-As stated, the round fence represents the 
+As stated, the round fence represents the fence defined around some coordinate (latitude, longitude). Thus, a determining whether the device is geographically located within can be achieved using simple geometry:
+
+```cpp
+bool RoundFence::isInLocation(std::pair<double, double> &latLng)
+{
+    double distance = std::sqrt((latLng.first - this->longitude) * (latLng.first - this->latitude)
+                                + (latLng.second - this->longitude) * (latLng.second - this->longitude));
+    return distance <= radius;
+}
+```
+Where the ```std::pair<double, double> &latLng``` represents the device coordinates (```latLng.first``` and ```latLng.second``` represent the latitude and longitude, respectively); passed by the Monitor.h / Monitor.cpp (monitor thread).
+
+## PolyFence.h / .cpp
+Finally, polygon fences are represented using a vector of pairs i.e. ```std::vector<std::pair<double, double>> coordinates```; where each pair represents coordinates as follows: 
+* ```latLng.first``` and ```latLng.second``` represent the latitude and longitude, respectively.
+
+### Implementation
+With respect to the implementation of the algorithm as posited on [Determining Whether A Point Is Inside A Complex Polygon](http://alienryderflex.com/polygon/?fbclid=IwAR1iLUkzQZnRRCWvPyUjvrYXU6W259FduDmq8NhDPSHMaUAtOmUnE_HEoAA), suggested optimisations have been taken into account. Thus, constants associated with the fence are calculated prior to monitoring being carried out i.e. during the initialisation phase of the device. The following code snippet posits the manner by which this is achieved:
+
+```cpp
+void PolyFence::calculateFenceConstants()
+{
+
+    // Clear the constants for recalculation.
+    constants.clear();
+    multiples.clear();
+
+    // If the coordinates are empty, nothing can be done.
+    if (coordinates.empty()) {
+        return;
+    }
+
+    // Calculate poly fence constants.
+    unsigned long i, j = coordinates.size() - 1;
+    for (i = 0; i < coordinates.size(); ++i) {
+        if (coordinates[i].second == coordinates[j].second) {
+            constants.push_back(coordinates[i].first);
+            multiples.push_back(0);
+        } else {
+            constants.push_back(coordinates[i].first
+                                - (coordinates[i].second * coordinates[j].first)
+                                  / (coordinates[j].second - coordinates[i].second)
+                                + (coordinates[i].second * coordinates[i].first)
+                                  / (coordinates[j].second - coordinates[i].second));
+            multiples.push_back((coordinates[j].first - coordinates[i].first)
+                                / (coordinates[j].second - coordinates[i].second));
+        }
+        j = i;
+    }
+}
+```
+Where determining whether or not the device is within the polygon fence is achieved by utilising the following function, analogous to the one posited by RoundFence.h / .cpp:
+
+```cpp
+bool PolyFence::isInLocation(std::pair<double, double> &latLng)
+{
+
+    bool oddNodes = false;
+    bool current = coordinates.back().second > latLng.second;
+    bool previous;
+
+    // Determines whether or not latitude and longitude are within the fence.
+    for (int i = 0; i < coordinates.size(); ++i) {
+        previous = current;
+        current = coordinates[i].second > latLng.second;
+        if (current != previous) {
+            oddNodes ^= latLng.second * multiples[i] + constants[i] < latLng.first;
+        }
+    }
+
+    return oddNodes;
+```
+Functionally, the algorithm compares each side of the polygon against the longitude of the device location. Additionally, a list of nodes are compiled, where each of the nodes represent a point where one side crosses the longitude threshold of the device location. Thus,
+
+* If there are an odd number of points (on each side of the location), then device is said to be within the polygon.
+
+* If, however, there are an even number of nodes, the device location is outside of the polygon.
+
+**Reference:** [Determining Whether A Point Is Inside A Complex Polygon](http://alienryderflex.com/polygon/?fbclid=IwAR1iLUkzQZnRRCWvPyUjvrYXU6W259FduDmq8NhDPSHMaUAtOmUnE_HEoAA)
