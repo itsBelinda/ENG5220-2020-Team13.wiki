@@ -17,7 +17,7 @@ The following section addresses implementations with respect to the aforemention
 ### Comms.h / .cpp
 As stated, the Comms.h / .cpp files are responsible for providing concurrent synchronised access to the underlying interface. Given that only one device exists, attempting to invoke commands concurrently _may_ result in corrupting the UBlox.h / .cpp result buffer (by clearing it or mixing [AT command response formats](https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/uBlox-and-CellLocate)) or aborting pending commands.
 
-`
+```cpp
 bool Comms::init()
 {
     // Lock and initialise the comms interface.
@@ -28,11 +28,11 @@ bool Comms::init()
     // Whether or not the comms was successfully initialised.
     return initialised;
 }
-`
+```
 
 Due to functional dependencies associated with the communications interface, the BeeSafe.h / .cpp manager attempts to initialise the Comms.h / .cpp interface - and in turn the entire stack - three times; the prior code-snippet posits the Comms.h / .cpp initialisation function. In doing so, the entire stack is re-initialised, once again, adopting an all or nothing approach. If, however, the interface fails to initialise, the program is terminated as we are unable to do _anything_.
 
-`
+```cpp
 Comms* BeeSafeManager::initComms()
 {
     auto comms = new Comms();
@@ -63,7 +63,7 @@ Comms* BeeSafeManager::initComms()
     // Successfully return the comms instance.
     return comms;
 }
-`
+```
 
 ### UBlox.h / .cpp
 ### UArt.h / .cpp
