@@ -13,7 +13,8 @@ _Due to recent global events, code pertaining to the definition of the fences / 
 
 ```cpp
 Account::Account(std::string &name, std::vector<Contact*>& contacts,
-                 std::vector<Fence*>& fences){
+                 std::vector<Fence*>& fences)
+{
     this->name = name;
     this->contacts = contacts;
     this->fences = fences;
