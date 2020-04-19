@@ -29,7 +29,6 @@ bool Comms::init()
     return initialised;
 }
 ```
-
 Due to functional dependencies associated with the communications interface, the BeeSafe.h / .cpp manager attempts to initialise the Comms.h / .cpp interface - and in turn the entire stack - three times; the prior code-snippet posits the Comms.h / .cpp initialisation function. In doing so, the entire stack is re-initialised, once again, adopting an all or nothing approach. If, however, the interface fails to initialise, the program is terminated as we are unable to do _anything_.
 
 ```cpp
@@ -66,4 +65,5 @@ Comms* BeeSafeManager::initComms()
 ```
 
 ### UBlox.h / .cpp
+
 ### UArt.h / .cpp
