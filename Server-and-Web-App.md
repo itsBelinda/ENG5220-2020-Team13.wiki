@@ -1,6 +1,5 @@
 # Server and Web App
-Since this project emphasises easy use for parents, a web interface was created through which parents can manage the settings of the device, without having to configure the software or the Pi directly. It is available on [TODO] .
-
+https://itsbelinda.github.io/ENG5220-2020-Team13/
 ## Release v1.0
 ### Architecture
 Since this project's goal was producing a Minimally Viable Product, the emphasis during development was on the Pi software and the hardware. Due to this, the team decided to release the web interface through which parents can enter settings as a rudimentary version, hosted on Github Pages and served on the backend by Firebase. 
