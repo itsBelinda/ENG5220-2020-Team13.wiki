@@ -1,5 +1,5 @@
 # UML Diagrams
-
+Please feel free to flip through our gallery of HQ UML Diagrams!
 ## Overall
 ![In packages](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/overall.jpg)
 ![Without packages](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/classdiagram.jpg)
