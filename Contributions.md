@@ -6,7 +6,7 @@ The team split up work into 3 distinct areas: hardware, software and general pro
 | Name                                                                | Role             | Contributions |
 |---------------------------------------------------------------------|------------------|---------------|
 | <a href="https://github.com/itsBelinda/">Belinda Kneubuhler</a><br> | Hardware Manager |               |
-| <a href="https://github.com/dans-acc/">Daniels Vasiljevs</a><br>    | Software Manager |               |
+| <a href="https://github.com/dans-acc/">Daniels Vasiljevs</a><br>    | Software Manager |System Architecture, Communications Stack (Comms.h / .cpp, UBlox.h / .cpp, UArt.h / .cpp), Website Backend (All Python code related to the backend), Website Frontend (index.hml), Account Management (Accout.h / .cpp, AccountBuilder.h / .cpp), Location Management (Fence.h / .cpp, RoundFence.h / .cpp, PolyFence.h / .cpp, Contact.h / .cpp), Manager Thread (BeeSafe.h / .cpp), Device Monitoring (Monitor.h / .cpp, MonitorState.h / .cpp, PassiveMonitorState.h / .cpp, ActiveMonitorState.h / .cpp), GitHub Wiki (Location Management, Communications, Account Management), Trello (General Software Management), Social Media (1 or 2 posts), Hardware Device Soldering (Learnt how to solder pins to a PCB [taught by Belinda Kneubuhler])|
 | <a href="https://github.com/szugyizs/">Zsuzsanna Szugyi</a><br>     | Project Manager  |               |
 
 ## Non-maintainer contributions
