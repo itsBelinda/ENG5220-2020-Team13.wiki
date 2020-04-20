@@ -1,1 +1,11 @@
-This page describes the design, build and testing of software components
+# Software
+
+This chapter describes the design, build and testing of software components involved in this project. This chapter is separated into 7 subsections, each describing a significant component of the Software Development journey undertaken.
+
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Program-Structure"> Program Structure </a> section talks about the entirety of the software together: how they interact and integrate with each other, and gives an overview to understand what our motivations were behind the final program structure.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/User-Stories">User Stories</a> section shows how the project expectations changed throughout the project, and introduces the initial and current use cases for our project.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Account-Management">Account Management</a> section discusses the user component of our software, describing how the user accounts are managed, what purpose they serve and what features they have.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Location-management">Location Management</a> section introduces our geo package, which includes the invisible fences protecting the child, and the real-time location management of the child/device.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Communications">Communications</a> section explains the technical aspect of this project's software engineering component. It describes the classes handling the data transmission from the Pi to the PCB and through the GSM module onwards, on-air.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Server-and-Web-App">Server and Web App</a> section introduces the web application that is served to the users, explaining the capabilities of the server and the UI alike, then presents the future releases plan for this part of the project.
+* The <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Testing-and-Continuous-Integration">Testing and Continuous Integration</a> section discusses how the software testing was carried out, introduces the CI provider the team chose and describes the non-development aspects of the late stage software.
