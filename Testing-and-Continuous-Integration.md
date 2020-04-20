@@ -101,6 +101,9 @@ foreach(file ${files})
 		TIMEOUT 120)
 endforeach()
 ```
+Due to unknown configuration errors, regardless of how certain classes were instantiated in the tests and regardless of how imports were done (.h or .cpp files were imported, whether test classes implementing the tested target classes were added to the beginning of the test file), some classes never compiled in the unit tests. The functionality is in the test files, however after two team members tried and failed to fix it, the team decided it was best to leave it as is. Some parts that would not pass the make or ctest phases have been commented out, so that TravisCI can build the project and without erroring out the project can be uploaded to Codecov.
+<br>
+The errors experienced were likely regarding the instantiation of certain classes, as the errors repeatedly mentioned the non-implementation of destructors, constructors and other methods in the target class, even if said method was already in use in the test class. The test files can be found in the software/tests folder.
 
 ## Testing improvements
 To verify the thoroughness of the tests, it is important to ensure as much of the software is covered by the tests as possible. A metric of this is using code coverage tools which run the tests and note what parts of the code are covered by checking what methods are called and what conditionals are chosen during the running of tests. Therefore, the project was released on one of the most popular code coverage services, which integrates with Github and TravisCI conveniently: Codecov.io. 
