@@ -1,16 +1,20 @@
 # Project Evaluation
 ## Hardware
-
-[TODO] when finished project
+Overall, the component of this project the team is the most pleased with is the hardware, specifically the PCB. The quality is very good for the technique used, and only one, minor mistake was made, which is a big feature the team considers. We were also very pleased with the fact that our PCB was completed before the University and its teaching spaces and labs closed down due to the COVID19 protection guidelines. This was all thanks to the hard work and responsible time management of our hardware engineer.
 
 ## Software
-
-[TODO] when finished project
+The software part of this project agreeably proved to be the most challenging, yet rewarding part of this project. All three team members learned a great amount from this project, which was especially true for our software engineering skills. We still have a lot of ideas as to what could be included in this project, as the communications module has served us very well and reliably, and the team enjoyed learning more about the low-level view of modern telecommunications. The order of features we would be interested in implementing has not been decided yet, neither the release versions they would fall under. However the team leaves their options open, and hopes that not only the hardware design but our created software suite will prove to be a useful source of ideas for similar projects at home or commercially.
 
 ## Future work
 With the release v1.0.0 complete, the project is ready to be expanded upon. The following features are considered to be added in the foreseeable future, however there is not yet a plan on how the release timeline would look.
 
-[TODO] when finished project
+### Hardware improvements
+With the budget being the most limiting aspect of this project, the team had many ideas what hardware components could be included in the next release of the project to further optimise the performance, provide better features and make it more true to the gamified version we hoped we could accomplish.
+<br>
+The team would certainly be interested in not only a smaller Pi (see below) and antenna, but a more powerful communications module. Integrated modules with access to 3-5G networks are available and can be quite small, making them ideal for this project. However, with the explanded range of features and decreased size, the price increases exponentially. The budget considerations are definitely a key point of talk within the team if we decide to pursue this further, especially commercially.
+
+### Website 2.0
+With the limited time available the focus shifted on the software and hardware being created well. This meant that our web interface was rolled out on Github Pages, with Firebase serving as its backend, which while was very convenient, limits our possibilities. With the next release the team would be able to buy another Raspberry Pi, and serve their own Django webserver from there, ensuring improved safety, an increased variety of features and a more dynamic service offered. The planned changes to the website are discussed in the <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Server-and-Web-App#release-v20">Web Server and GUI</a> chapter.
 
 ### Size
 The main point of concern in this project was the size of the hardware. Since the project is designed to be carried around by children, and be positively received, not only the shape and colour of the hardware is important, but the size. It was decided that for the initial prototype that is released with this submission due to the time and budget constraints, the size will not be focused on, but rather functionality. However, in further releases, the size would be improved upon, by using smaller antennas, smaller, professionally manufactured PCBs with a smaller communications module. This would be supported by a smaller microcontroller, too, such as a Raspberry Pi Zero. This would drastically reduce the size of the overall product and make it more viable for commercial release, however this project focused on producing a Minimally Viable Product (MVP).
