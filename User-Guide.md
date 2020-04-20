@@ -1,7 +1,7 @@
 # User guide
 This user guide explains how to use the software.
 <br>
-**Note: To exit the project when running, press [TODO]**
+**Note: To exit the project when running, press `Ctrl-C`**
 
 ## Before use
 > Before following this user guide, make sure you followed the <a href="https://github.com/itsBelinda/ENG5220-2020-Team13/wiki/Build-Guide">build guide</a> correctly.
@@ -17,6 +17,6 @@ To run the project as a developer, make sure the complete build guide was follow
 ```
 
 ## Accessing the account services
-[TODO] when project is complete: Website stuff detail here
+The website can be found on https://itsbelinda.github.io/ENG5220-2020-Team13/ . While in its current release version does not allow for the account details to be managed through the web interface, the map service visualises the fences and locations on https://itsbelinda.github.io/ENG5220-2020-Team13/map.html .
 
 
