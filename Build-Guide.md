@@ -282,6 +282,51 @@ It navigates into the build directory, runs CMake, then creates executables of t
 As this hardware requires the project to automatically run on the hardware (minimising the technical knowledge required by parents to set up), the build and run process is automated by the bootloader script that is included in the root folder of the project. This following section explains how to set up bootloading on a Raspberry Pi, specifically for this project. If you wish to understand the HOW and WHY behind the script, please refer back to the chapters above.
 
 #### Creating a bootloader
-[TODO] when project is complete:
+To create the bootloader, there are a number of short steps to be taken that ensure that the service can run upon the detection of a network. This was designed with the fact that the device would need to be set up at home by the parent, to configure the home location/safe zone.
+<br>
+* First, create your script, and compile it with a compiler of your choice.
+* Then create a service for it by typing
+```
+	sudo systemctl edit --force --full yourservicename.service
+```
+* 
+Then create a service file for it by writing the following code:
+```
+	[Unit]
+	Description=My Systemd Test Service
+	Wants=network-online.target
+	After=network-online.target
+	
+	[Service]
+	Type=simple
+	User=pi
+	WorkingDirectory=/home/pi
+	ExecStart=/home/pi/runname
+	
+	[Install]
+	WantedBy=multi-user.target
+```
+* Once that's saved, ensure your service is in place
+```
+	systemctl status yourservicename.service
+```
+* Then enable and start your service
+```
+	sudo systemctl enable yourservicename.service
+	sudo systemctl start yourservicename.service
+```
+* To ensure all the changes are saved, type
+```
+	sudo systemctl reboot
+```
+* If you need to edit your service file, type
+```
+	sudo systemctl edit --full yourservicename.service
+```
+* and make sure you restart the service for changes to apply
+```
+	sudo systemctl restart yourservicename.service
+```
+
 #### The bootloader script
 [TODO] when project is complete:
