@@ -4,7 +4,7 @@ To automatically check whether the project compiles correctly without having to 
 <br>
 The team chose TravisCI, a popular CI tool. It integrates with Github smoothly, and has a wide variety of settings available, allowing us to configure the run environment to match that of our specific Raspberry Pi. This ensures that if the project passes the TravisCI checks it will run properly on the actual hardware we use too, even if the hardware itself is not available for development temporarily. This also aids future contributions from users outside the maintaining team, as they can verify the correctness of their code without access to our specific device. It can be run for specific branches, and build options such as compilers, necessary packages, processing instructions can be set individually.
 <br>
-The project can be found here: [![build](https://travis-ci.com/itsBelinda/ENG5220-2020-Team13.svg?token=kxeDEXY2kiCv968c3pfm&branch=unit_tests)](https://travis-ci.com/itsBelinda/ENG5220-2020-Team13)
+The project can be found here: [![build](https://travis-ci.com/itsBelinda/ENG5220-2020-Team13.svg?token=kxeDEXY2kiCv968c3pfm&branch=master)](https://travis-ci.com/itsBelinda/ENG5220-2020-Team13)
 
 ### Setting up TravisCI
 To enable TravisCI to work with a project, the following steps need to be taken:
@@ -107,5 +107,5 @@ To verify the thoroughness of the tests, it is important to ensure as much of th
 <br>
 [TODO] when project is finished: talk about final score 
 <br>
-The Codecov page for the project can be found here: [![codecov](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13/branch/unit_tests/graph/badge.svg?)](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13)
+The Codecov page for the project can be found here: [![codecov](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13/branch/master/graph/badge.svg?)](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13)
 
