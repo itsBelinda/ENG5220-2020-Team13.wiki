@@ -62,7 +62,32 @@ We welcome other contributions, too, so pull requests of patches, improvements, 
 
 ### Coding conventions
 The team agreed on common coding conventions that need to be followed for the tidyness and readability of the code.
-[TODO] now
+* Indentation is 4 spaces, not a tab.
+* Method opening brackets start on the new line, not inline after header/parameters
+* All methods must have comments, using the Javadoc format, starting with `/**` and must complete the `@param` and `@return` values where relevant.
+* All classes must be commented the following way (with appropriate `@defgroup` where necessary added):
+```
+/**
+ * \file filename.extension
+ * \class Classname
+ *
+ * \ingroup package
+ *
+ * \brief The X class brief description
+ *
+ * The X class long description
+ *
+ * \author BeeSafe Team, Team 13
+ *
+ * \version v1.0
+ *
+ * \date 2020/04/20
+ *
+ * Contact: beesafe.uofg@gmail.com
+ *
+ * Licence: MIT
+ */
+```
 
 ### Code review process
 All submitted contributions are reviewed by the core maintainer team of the project. The timescale for reviews is flexible, but be assured the team responds as quickly as possible.
