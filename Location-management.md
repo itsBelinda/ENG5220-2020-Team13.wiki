@@ -143,3 +143,7 @@ Functionally, the algorithm compares each side of the polygon against the longit
 * If, however, there are an even number of nodes, the device location is outside of the polygon.
 
 **Reference:** [Determining Whether A Point Is Inside A Complex Polygon](http://alienryderflex.com/polygon/?fbclid=IwAR1iLUkzQZnRRCWvPyUjvrYXU6W259FduDmq8NhDPSHMaUAtOmUnE_HEoAA)
+
+## Displaying Virtual Fences
+_The following image depicts the defined virtual fences. It should be noted that due to time constraints, the web API backend was not implemented. Thus, the project falls just short of being completed due to the backend missing link for the website [frontend is present and is depicted by the following image]._
+![Defined virtual fences](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/Fences.png)
