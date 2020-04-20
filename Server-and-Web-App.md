@@ -15,6 +15,8 @@ Due to no web development requirements set for the module, the team used free Bo
 * The fences and location markers can be seen on the dynamically updating map, with a tap on them reveals their name. Their colours distinguish them, making the website more engaging.
 * An unlimited number of fences and markers can be loaded onto the map
 * The pages can be viewed both on the web and in mobile browsers
+![](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/beesafeweb_mobile.png)
+![](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/map_mobile.png)
 
 ## Release v2.0
 ### Architecture
