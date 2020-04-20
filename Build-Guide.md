@@ -329,4 +329,4 @@ Then create a service file for it by writing the following code:
 ```
 
 #### The bootloader script
-[TODO] when project is complete:
+To run the project via bootloader, follow the above guide. The script you should create is the runBeeSafe.sh file in the root repository of this project. If you clone the project from github, make sure you copy the script to the root home folder of the Pi user. After having set up the bootloader including the script name upon setup, the program will run every time the Pi is powered up and it detects internet connection.
