@@ -105,7 +105,5 @@ endforeach()
 ## Testing improvements
 To verify the thoroughness of the tests, it is important to ensure as much of the software is covered by the tests as possible. A metric of this is using code coverage tools which run the tests and note what parts of the code are covered by checking what methods are called and what conditionals are chosen during the running of tests. Therefore, the project was released on one of the most popular code coverage services, which integrates with Github and TravisCI conveniently: Codecov.io. 
 <br>
-[TODO] when project is finished: talk about final score 
-<br>
 The Codecov page for the project can be found here: [![codecov](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13/branch/master/graph/badge.svg?)](https://codecov.io/gh/itsBelinda/ENG5220-2020-Team13)
 
