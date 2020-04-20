@@ -15,7 +15,10 @@ To run the project as a developer, make sure the complete build guide was follow
 ```
 ./BeeSafePI
 ```
-
+Alternatively, if just cloned the BeeSafe Github Repository and/or used the installer script, you can run the build script in the root of the repository by typing:
+```
+(cd ENG5220-2020-Team13/ && ./runBeeSafe.sh)
+```
 ## Accessing the account services
 The website can be found on https://itsbelinda.github.io/ENG5220-2020-Team13/ . While in its current release version does not allow for the account details to be managed through the web interface, the map service visualises the fences and locations on https://itsbelinda.github.io/ENG5220-2020-Team13/map.html .
 
