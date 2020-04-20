@@ -267,7 +267,7 @@ ssize_t UArt::readNext(char * const resultBuffer, const size_t resultBufferLen,
     return nextReadIndex;
 }
 ```
-Functionally, the 'readNext(...)' utilises C's nanosleep for inter-byte timeouts to sleep the thread until it is awoken due to the device responding with bytes; this state is entered in the event all characters have been read from the underlying Linux / device buffer (any bytes within the buffer will be immediately processed).
+Functionally, the 'readNext(...)' utilises C's nanosleep for inter-byte timeouts to sleep the thread until it is awoken due to the device responding with bytes; this state is entered in the event all characters have been read from the underlying Linux / device buffer (any bytes within the buffer will be immediately processed). Thus, the algorithm is functionally analogous to polling with the said nanosleep function providing the means by which inter-character timeouts are achieved. 
 
 #### Writing
 **Assuming that the command conforms to the defined format i.e. ending in \r, the command can be written to the device by invoking the following function.**
@@ -281,3 +281,5 @@ ssize_t UArt::writeNext(const char *command)
 }
 ```
 Functionally, the function ensures that the device is present, flushes the data already written to the device and writes the command to the underlying device buffer.
+## Running Program
+![The program executing successfully.](https://github.com/itsBelinda/ENG5220-2020-Team13/blob/master/doc/media/Running_Program.png)
